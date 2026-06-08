@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNO Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Lilita+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── LOBBY ─────────────────────────────────────── -->
+<div id="screen-lobby" class="screen active">
+  <div class="lobby-bg"></div>
+  <div class="lobby-center">
+    <div class="logo">
+      <span class="logo-u">U</span><span class="logo-n">N</span><span class="logo-o">O</span>
+      <span class="logo-tag">ONLINE</span>
+    </div>
+    <div class="lobby-card">
+      <input id="input-name" type="text" placeholder="Your name…" maxlength="16" autocomplete="off" />
+      <div class="lobby-buttons">
+        <button class="btn btn-create" onclick="createRoom()">🎮 Create Room</button>
+        <div class="divider">or</div>
+        <div class="join-row">
+          <input id="input-code" type="text" placeholder="ROOM CODE" maxlength="6" autocomplete="off" />
+          <button class="btn btn-join" onclick="joinRoom()">Join</button>
+        </div>
+      </div>
+    </div>
+    <p id="lobby-error" class="lobby-error"></p>
+  </div>
+</div>
+
+<!-- ── WAITING ROOM ────────────────────────────── -->
+<div id="screen-waiting" class="screen">
+  <div class="waiting-bg"></div>
+  <div class="waiting-center">
+    <div class="waiting-card">
+      <h2>Waiting Room</h2>
+      <div class="room-code-display">
+        <span class="room-label">Room Code</span>
+        <span id="room-code-text" class="room-code-value">------</span>
+        <button class="btn-copy" onclick="copyCode()" title="Copy code">📋</button>
+      </div>
+      <div id="waiting-players" class="waiting-players"></div>
+      <div id="start-btn-wrap">
+        <button id="btn-start" class="btn btn-start hidden" onclick="startGame()">▶ Start Game</button>
+        <p id="waiting-hint" class="waiting-hint">Waiting for host to start…</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── GAME ───────────────────────────────────── -->
+<div id="screen-game" class="screen">
+
+  <!-- Top bar: opponents -->
+  <div id="opponents-bar" class="opponents-bar"></div>
+
+  <!-- Center game area -->
+  <div class="game-center">
+
+    <!-- Turn banner -->
+    <div id="turn-banner" class="turn-banner"></div>
+
+    <!-- Piles -->
+    <div class="piles-area">
+      <div class="pile draw-pile" onclick="drawCard()" title="Draw a card">
+        <div class="pile-inner deck-back">
+          <span class="deck-count" id="deck-count">?</span>
+        </div>
+        <span class="pile-label">Draw</span>
+      </div>
+
+      <div class="pile discard-pile">
+        <div class="pile-inner" id="discard-top"></div>
+        <span class="pile-label">Discard</span>
+      </div>
+    </div>
+
+    <!-- UNO & Catch buttons -->
+    <div class="action-buttons">
+      <button id="btn-uno" class="btn btn-uno" onclick="callUno()">UNO!</button>
+    </div>
+  </div>
+
+  <!-- My hand -->
+  <div class="my-area">
+    <div id="my-name-badge" class="my-name-badge"></div>
+    <div id="my-hand" class="my-hand"></div>
+  </div>
+
+</div>
+
+<!-- ── COLOR PICKER MODAL ─────────────────────── -->
+<div id="modal-color" class="modal hidden">
+  <div class="modal-box">
+    <h3>Choose a color</h3>
+    <div class="color-choices">
+      <button class="color-btn" style="--c:#e74c3c" data-color="red" onclick="pickColor('red')">🔴 Red</button>
+      <button class="color-btn" style="--c:#2ecc71" data-color="green" onclick="pickColor('green')">🟢 Green</button>
+      <button class="color-btn" style="--c:#3498db" data-color="blue" onclick="pickColor('blue')">🔵 Blue</button>
+      <button class="color-btn" style="--c:#f1c40f" data-color="yellow" onclick="pickColor('yellow')">🟡 Yellow</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── WIN MODAL ──────────────────────────────── -->
+<div id="modal-win" class="modal hidden">
+  <div class="modal-box win-box">
+    <div class="win-emoji">🏆</div>
+    <h2 id="win-title">Winner!</h2>
+    <p id="win-subtitle"></p>
+    <button id="btn-restart" class="btn btn-restart hidden" onclick="restartGame()">🔄 Play Again</button>
+    <button class="btn btn-lobby" onclick="goLobby()">🏠 Leave Room</button>
+  </div>
+</div>
+
+<!-- ── NOTIFICATION TOAST ─────────────────────── -->
+<div id="toast" class="toast"></div>
+
+<!-- ── PENDING DRAW BANNER ────────────────────── -->
+<div id="pending-draw-banner" class="pending-draw-banner hidden">
+  <span id="pending-draw-text"></span>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
